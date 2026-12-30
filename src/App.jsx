@@ -63,7 +63,19 @@ const PROJECTS = [
     tech: ["Shopify", "Liquid", "Theme Architecture"],
     link: "https://cxs-ai-sales-agent-demo.myshopify.com/",
     linkLabel: "View Demo",
+    secondaryLink: {
+      href: "https://apps.shopify.com/cxs-ai-sales-agent",
+      label: "Shopify App",
+    },
     note: "Password: ai-agent",
+  },
+  {
+    name: "WPSwings AI Website Optimizer",
+    tagline: "AI-powered WordPress plugin",
+    desc: "An AI website optimizer plugin for WordPress, built to help site owners improve their website content and performance workflows.",
+    tech: ["WordPress", "AI", "Plugin"],
+    link: "https://wpswings.com/product/wpswings-ai-website-optimizer/",
+    linkLabel: "View Plugin",
   },
   {
     name: "Tech Talk",
@@ -168,12 +180,12 @@ export default function Portfolio() {
       <style>{`
         .portfolio-root {
           --bg: #ffffff;
-          --bg-soft: #f6f7f9;
+          --bg-soft: #f4f6fb;
           --ink: #14181f;
           --ink-soft: #5b6472;
-          --accent: #3454d1;
-          --accent-soft: #eaf0ff;
-          --line: #e4e7ec;
+          --accent: #405cf5;
+          --accent-soft: #edf0ff;
+          --line: #e2e7f0;
           font-family: 'Inter', sans-serif;
           color: var(--ink);
           background: var(--bg);
@@ -191,17 +203,17 @@ export default function Portfolio() {
         /* Nav */
         .nav {
           position: sticky; top: 0; z-index: 20;
-          background: rgba(255,255,255,0.85);
-          backdrop-filter: blur(8px);
+          background: rgba(255,255,255,0.9);
+          backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--line);
-          padding: 14px 32px;
+          padding: 16px 32px;
           display: flex; align-items: center; justify-content: space-between;
         }
-        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; }
+        .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.04em; }
         .nav-logo span { color: var(--accent); }
         .nav-links { display: flex; gap: 24px; }
         .nav-links a {
-          font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+          font-family: 'JetBrains Mono', monospace; font-size: 12px;
           color: var(--ink-soft); text-decoration: none; letter-spacing: 0.02em;
           transition: color 0.15s ease;
         }
@@ -209,39 +221,52 @@ export default function Portfolio() {
 
         /* Hero */
         .hero {
-          padding: 88px 32px 72px;
+          position: relative; overflow: hidden;
+          padding: 76px 48px 72px;
           display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center;
-          max-width: 1120px; margin: 0;
+          max-width: 1120px; min-height: 440px; margin: 0;
+          color: #f8fafc;
+          background:
+            radial-gradient(ellipse at 82% 18%, rgba(64,92,245,0.28), transparent 38%),
+            linear-gradient(135deg, #101827 0%, #131e31 56%, #172554 100%);
+          border-radius: 0 0 24px 24px;
         }
         .hero-eyebrow {
-          font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent);
-          margin-bottom: 18px; letter-spacing: 0.02em;
+          display: inline-flex; align-items: center; gap: 9px;
+          font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9fb3ff;
+          margin-bottom: 20px; letter-spacing: 0.04em;
+        }
+        .hero-eyebrow::before {
+          content: ""; width: 7px; height: 7px; border-radius: 50%; background: #79e2c0;
+          box-shadow: 0 0 14px rgba(121,226,192,0.7);
         }
         .hero h1 {
-          font-size: 58px; font-weight: 700; line-height: 1.03; margin-bottom: 14px;
+          font-size: clamp(48px, 6vw, 68px); font-weight: 700; line-height: 1.02;
+          letter-spacing: -0.06em; margin-bottom: 16px;
         }
         .hero-role {
-          font-family: 'JetBrains Mono', monospace; font-size: 17px; color: var(--ink-soft);
+          font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #b6c3d6;
           margin-bottom: 22px; min-height: 24px;
         }
-        .hero-role .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: -2px; }
+        .hero-role .cursor { display: inline-block; width: 8px; height: 16px; background: #79e2c0; margin-left: 2px; animation: blink 1s step-end infinite; vertical-align: -2px; }
         @keyframes blink { 50% { opacity: 0; } }
-        .hero-pitch { font-size: 16.5px; color: var(--ink-soft); max-width: 460px; margin-bottom: 30px; }
+        .hero-pitch { font-size: 15px; color: #b6c3d6; max-width: 500px; margin-bottom: 30px; line-height: 1.8; }
         .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
         .btn {
           font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 11px 20px;
-          border-radius: 8px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-          border: 1px solid var(--line); transition: all 0.15s ease; cursor: pointer;
+          border-radius: 9px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+          border: 1px solid transparent; transition: all 0.18s ease; cursor: pointer;
         }
-        .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .btn-primary:hover { background: #2942ab; }
-        .btn-ghost { color: var(--ink); background: #fff; }
-        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-primary { background: #a7f3d0; color: #10251e; border-color: #a7f3d0; font-weight: 600; }
+        .btn-primary:hover { background: #c4f9df; transform: translateY(-2px); }
+        .btn-ghost { color: #f8fafc; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.18); }
+        .btn-ghost:hover { border-color: #9fb3ff; background: rgba(255,255,255,0.11); }
 
         /* Terminal card */
         .terminal {
-          background: #14181f; border-radius: 12px; padding: 22px 22px 26px;
-          box-shadow: 0 20px 50px -20px rgba(20,24,31,0.35);
+          background: rgba(8,14,25,0.82); border: 1px solid rgba(187,203,231,0.16);
+          border-radius: 14px; padding: 22px 22px 26px;
+          box-shadow: 0 24px 60px -24px rgba(0,0,0,0.65);
         }
         .terminal-dots { display: flex; gap: 6px; margin-bottom: 16px; }
         .terminal-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
@@ -257,13 +282,13 @@ export default function Portfolio() {
         .terminal .prop { color: #f2c078; }
 
         /* Sections */
-        .section { padding: 76px 32px; transition: opacity 0.6s ease, transform 0.6s ease; }
-        .section.soft { background: var(--bg-soft); }
+        .section { padding: 82px 40px; transition: opacity 0.6s ease, transform 0.6s ease; }
+        .section.soft { background: linear-gradient(180deg, #f7f8fc 0%, #f2f5fb 100%); }
         .section-inner { max-width: 1120px; margin: 0; transition: opacity 0.7s ease, transform 0.7s ease; }
-        .eyebrow { font-size: 13px; color: var(--accent); margin-bottom: 22px; }
+        .eyebrow { font-size: 12px; color: var(--accent); margin-bottom: 18px; letter-spacing: 0.02em; }
         .eyebrow.closing { margin-top: 40px; margin-bottom: 0; opacity: 0.55; }
         .jsx-tag { font-family: 'JetBrains Mono', monospace; }
-        .section h2 { font-size: 30px; margin-bottom: 18px; }
+        .section h2 { font-size: 32px; letter-spacing: -0.04em; margin-bottom: 20px; }
         .section p.lede { font-size: 16px; color: var(--ink-soft); max-width: 640px; }
 
         /* Skills */
@@ -289,19 +314,28 @@ export default function Portfolio() {
         .ti-points li { margin-bottom: 6px; }
 
         /* Projects */
-        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 8px; }
+        .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px; }
         .card {
-          background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px;
-          transition: transform 0.18s ease, box-shadow 0.18s ease;
+          position: relative; overflow: hidden;
+          background: rgba(255,255,255,0.92); border: 1px solid var(--line);
+          border-radius: 16px; padding: 26px;
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -18px rgba(20,24,31,0.25); }
-        .card-name { font-size: 19px; font-weight: 600; font-family: 'Space Grotesk', sans-serif; margin-bottom: 2px; }
-        .card-tagline { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); margin-bottom: 12px; }
-        .card-desc { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; }
+        .card::before {
+          content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+          background: linear-gradient(90deg, #405cf5, #79e2c0);
+          opacity: 0; transition: opacity 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); border-color: #cbd4f5; box-shadow: 0 20px 44px -28px rgba(28,42,87,0.42); }
+        .card:hover::before { opacity: 1; }
+        .card-name { font-size: 19px; font-weight: 600; font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; margin-bottom: 4px; }
+        .card-tagline { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); margin-bottom: 14px; }
+        .card-desc { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.7; }
         .card-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
-        .card-tech span { font-size: 11.5px; font-family: 'JetBrains Mono', monospace; padding: 4px 9px; background: var(--bg-soft); border-radius: 6px; color: var(--ink-soft); }
-        .card-link { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-        .card-link:hover { text-decoration: underline; }
+        .card-tech span { font-size: 11px; font-family: 'JetBrains Mono', monospace; padding: 5px 9px; background: #f1f3f8; border: 1px solid #e8ebf2; border-radius: 7px; color: #586174; }
+        .card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; }
+        .card-link { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .card-link:hover { color: #253dc1; text-decoration: underline; text-underline-offset: 3px; }
         .card-note { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
 
         /* Certs */
@@ -319,12 +353,27 @@ export default function Portfolio() {
         footer { padding: 30px 32px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-soft); border-top: 1px solid var(--line); }
 
         @media (max-width: 860px) {
-          .hero { grid-template-columns: 1fr; padding-top: 56px; }
+          .hero { grid-template-columns: 1fr; gap: 36px; padding: 58px 32px; min-height: auto; }
           .hero h1 { font-size: 40px; }
+          .terminal { max-width: 560px; }
+          .section { padding: 64px 32px; }
           .skills-grid { grid-template-columns: repeat(2, 1fr); }
-          .projects-grid { grid-template-columns: 1fr; }
           .contact-grid { grid-template-columns: repeat(2, 1fr); }
           .nav-links { gap: 14px; }
+        }
+        @media (max-width: 560px) {
+          .nav { padding: 14px 20px; align-items: flex-start; gap: 14px; flex-direction: column; }
+          .nav-links { width: 100%; gap: 16px; overflow-x: auto; padding-bottom: 2px; }
+          .nav-links a { flex: 0 0 auto; }
+          .hero { padding: 48px 22px; border-radius: 0 0 18px 18px; }
+          .hero h1 { font-size: 42px; }
+          .hero-pitch { font-size: 14px; }
+          .terminal { padding: 18px; }
+          .terminal pre { font-size: 11px; }
+          .section { padding: 54px 22px; }
+          .section h2 { font-size: 27px; }
+          .skills-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+          .card { padding: 22px; }
         }
       `}</style>
 
@@ -419,7 +468,14 @@ export default function Portfolio() {
               <div className="card-tech">
                 {p.tech.map((t) => <span key={t}>{t}</span>)}
               </div>
-              <a className="card-link" href={p.link} target="_blank" rel="noreferrer">{p.linkLabel} →</a>
+              <div className="card-actions">
+                <a className="card-link" href={p.link} target="_blank" rel="noreferrer">{p.linkLabel} ↗</a>
+                {p.secondaryLink && (
+                  <a className="card-link" href={p.secondaryLink.href} target="_blank" rel="noreferrer">
+                    {p.secondaryLink.label} ↗
+                  </a>
+                )}
+              </div>
               {p.note && <div className="card-note">{p.note}</div>}
             </div>
           ))}
