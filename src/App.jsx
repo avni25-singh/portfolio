@@ -8,7 +8,7 @@ const SKILLS = [
   { group: "Databases", items: ["MongoDB", "MySQL"] },
   { group: "Tools", items: ["Git", "GitHub", "Figma", "VS Code", "Vite", "Postman", "npm/yarn", "WordPress"] },
   { group: "Languages", items: ["JavaScript (ES6+)", "Python"] },
-  { group: "AI & Development", items: ["Claude Code", "GitHub Copilot", "ChatGPT", "OpenAI Codex", "Gen AI Prompt Engineering"] },
+  { group: "AI & Development", items: ["Claude", "Cursor", "GitHub Copilot", "ChatGPT", "OpenAI Codex", "Gen AI Prompt Engineering"] },
 ];
 
 const EXPERIENCE = [
@@ -164,14 +164,14 @@ export default function Portfolio() {
   }, []);
 
   const [typed, setTyped] = useState("");
-  const fullText = "Frontend Developer — React.js";
+  const fullText = "Software Developer | React Developer | Frontend Developer";
   useEffect(() => {
     let i = 0;
     const t = setInterval(() => {
       i++;
       setTyped(fullText.slice(0, i));
       if (i >= fullText.length) clearInterval(t);
-    }, 38);
+    }, 24);
     return () => clearInterval(t);
   }, []);
 
@@ -394,9 +394,9 @@ export default function Portfolio() {
         <div>
           <div className="hero-eyebrow mono">&lt;Portfolio /&gt;</div>
           <h1>Avni Singh</h1>
-          <div className="hero-role">{typed}<span className="cursor" /></div>
+          <div className="hero-role" aria-label={fullText}>{typed}<span className="cursor" /></div>
           <p className="hero-pitch">
-            2.5+ years building responsive, production-grade React applications — from Shopify storefronts to full-stack MERN products — with REST API integration, authentication, and AI-assisted development workflows.
+            Software developer with 2.5+ years of hands-on experience building responsive React interfaces and production e-commerce experiences. I work across React, JavaScript, Shopify, WordPress, and REST APIs, with a focus on polished UI and reliable delivery.
           </p>
           <div className="hero-ctas">
             <a className="btn btn-primary" href="mailto:avnisingh298@gmail.com">Email Me</a>
@@ -408,8 +408,9 @@ export default function Portfolio() {
           <div className="terminal-dots"><span /><span /><span /></div>
           <pre>{"const "}<span className="kw">dev</span>{" = {\n"}
 {"  "}<span className="prop">name</span>{": "}<span className="str">'Avni Singh'</span>{",\n"}
-{"  "}<span className="prop">role</span>{": "}<span className="str">'Frontend Developer'</span>{",\n"}
-{"  "}<span className="prop">stack</span>{": ["}<span className="str">'React'</span>{", "}<span className="str">'JS'</span>{", "}<span className="str">'Node'</span>{"],\n"}
+{"  "}<span className="prop">role</span>{": "}<span className="str">'Software Developer'</span>{",\n"}
+{"  "}<span className="prop">stack</span>{": ["}<span className="str">'React'</span>{", "}<span className="str">'Shopify'</span>{", "}<span className="str">'Node'</span>{"],\n"}
+{"  "}<span className="prop">tools</span>{": ["}<span className="str">'Claude'</span>{", "}<span className="str">'Cursor'</span>{", "}<span className="str">'Copilot'</span>{"],\n"}
 {"  "}<span className="prop">experience</span>{": "}<span className="str">'2.5+ years'</span>{",\n"}
 {"  "}<span className="prop">basedIn</span>{": "}<span className="str">'Lucknow, IN'</span>{",\n"}
 {"};"}</pre>
@@ -418,9 +419,9 @@ export default function Portfolio() {
 
       {/* About */}
       <Section id="about" label="About">
-        <h2>Building interfaces that hold up in production</h2>
+        <h2>Turning ideas into polished, production-ready experiences</h2>
         <p className="lede">
-          I'm a frontend developer specializing in React.js, focused on responsive, component-driven UIs backed by real API integration and authentication. My work spans production e-commerce, internal business tools, and full-stack MERN products — and I use AI-assisted development workflows to move faster without cutting corners.
+          I'm a software developer focused on React and frontend engineering. I've built responsive, component-driven interfaces for e-commerce, internal business tools, and full-stack MERN products, including work with Shopify, WordPress, REST APIs, and authentication. I also work with Claude, Cursor, and GitHub Copilot to support research, implementation, and iteration, while reviewing and validating the code I ship.
         </p>
       </Section>
 
