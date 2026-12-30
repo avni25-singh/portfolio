@@ -418,13 +418,15 @@ export default function Portfolio() {
           .section { padding: 64px 32px; }
           .skills-grid { grid-template-columns: repeat(2, 1fr); }
           .contact-grid { grid-template-columns: repeat(2, 1fr); }
-          .nav-links { gap: 14px; }
+          .nav { padding: 14px 24px; align-items: flex-start; gap: 12px; flex-direction: column; }
+          .nav-actions { width: 100%; min-width: 0; justify-content: space-between; gap: 12px; }
+          .nav-links { min-width: 0; flex: 1; gap: 16px; overflow-x: auto; padding-bottom: 4px; }
+          .nav-links a { flex: 0 0 auto; }
+          .theme-toggle { flex: 0 0 38px; }
         }
         @media (max-width: 560px) {
-          .nav { padding: 14px 20px; align-items: flex-start; gap: 14px; flex-direction: column; }
-          .nav-actions { width: 100%; align-items: flex-start; flex-direction: column; gap: 12px; }
-          .nav-links { width: 100%; gap: 16px; overflow-x: auto; padding-bottom: 2px; }
-          .nav-links a { flex: 0 0 auto; }
+          .nav { padding: 14px 20px; }
+          .nav-actions { align-items: center; }
           .hero { padding: 48px 22px; border-radius: 0 0 18px 18px; }
           .hero h1 { font-size: 42px; }
           .hero-pitch { font-size: 14px; }
