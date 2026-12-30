@@ -158,6 +158,7 @@ export default function Portfolio() {
   const [theme, setTheme] = useState(() => (
     window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light"
   ));
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const link1 = document.createElement("link");
@@ -268,6 +269,14 @@ export default function Portfolio() {
           transition: color 0.15s ease;
         }
         .nav-links a:hover { color: var(--accent); }
+        .menu-toggle {
+          width: 38px; height: 38px; display: none; place-items: center;
+          border: 1px solid var(--line); border-radius: 10px; padding: 0;
+          background: var(--surface); color: var(--ink); cursor: pointer;
+        }
+        .menu-toggle svg { width: 19px; height: 19px; }
+        .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
+        .menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         .theme-toggle {
           width: 38px; height: 38px; display: inline-grid; place-items: center;
           border: 1px solid var(--line); border-radius: 10px; padding: 0;
@@ -418,15 +427,23 @@ export default function Portfolio() {
           .section { padding: 64px 32px; }
           .skills-grid { grid-template-columns: repeat(2, 1fr); }
           .contact-grid { grid-template-columns: repeat(2, 1fr); }
-          .nav { padding: 14px 24px; align-items: flex-start; gap: 12px; flex-direction: column; }
-          .nav-actions { width: 100%; min-width: 0; justify-content: space-between; gap: 12px; }
-          .nav-links { min-width: 0; flex: 1; gap: 16px; overflow-x: auto; padding-bottom: 4px; }
-          .nav-links a { flex: 0 0 auto; }
+          .nav { padding: 14px 24px; align-items: center; }
+          .nav-actions { width: auto; min-width: 0; justify-content: flex-end; gap: 10px; }
+          .menu-toggle { display: inline-grid; }
+          .nav-links {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            min-width: 0; flex: none; flex-direction: column; gap: 0;
+            overflow: visible; padding: 8px 24px 14px;
+            background: var(--nav-bg); border-bottom: 1px solid var(--line);
+            box-shadow: 0 16px 24px -24px rgba(0,0,0,0.5);
+          }
+          .nav[data-menu-open="true"] .nav-links { display: flex; }
+          .nav-links a { flex: none; padding: 11px 0; border-top: 1px solid var(--line); }
           .theme-toggle { flex: 0 0 38px; }
         }
         @media (max-width: 560px) {
           .nav { padding: 14px 20px; }
-          .nav-actions { align-items: center; }
+          .nav-links { padding-right: 20px; padding-left: 20px; }
           .hero { padding: 48px 22px; border-radius: 0 0 18px 18px; }
           .hero h1 { font-size: 42px; }
           .hero-pitch { font-size: 14px; }
@@ -440,15 +457,40 @@ export default function Portfolio() {
       `}</style>
 
       {/* Nav */}
-      <nav className="nav">
+      <nav
+        className="nav"
+        data-menu-open={menuOpen}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setMenuOpen(false);
+        }}
+      >
         <div className="nav-logo">avni<span>.</span>dev</div>
         <div className="nav-actions">
-          <div className="nav-links">
-            <a href="#about">about</a>
-            <a href="#skills">skills</a>
-            <a href="#experience">experience</a>
-            <a href="#projects">projects</a>
-            <a href="#contact">contact</a>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="site-navigation"
+            onClick={() => setMenuOpen((isOpen) => !isOpen)}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+          <div className="nav-links" id="site-navigation">
+            <a href="#about" onClick={() => setMenuOpen(false)}>about</a>
+            <a href="#skills" onClick={() => setMenuOpen(false)}>skills</a>
+            <a href="#experience" onClick={() => setMenuOpen(false)}>experience</a>
+            <a href="#projects" onClick={() => setMenuOpen(false)}>projects</a>
+            <a href="#contact" onClick={() => setMenuOpen(false)}>contact</a>
           </div>
           <button
             className="theme-toggle"
